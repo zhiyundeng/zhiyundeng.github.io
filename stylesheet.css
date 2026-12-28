@@ -344,6 +344,9 @@ span.highlight {
   .pub-row td:first-child {
     padding-bottom: 0 !important;
   }
+  .pub-row td.no-thumb {
+    display: none;
+  }
   .pub-row td img {
     max-width: 320px;
   }
