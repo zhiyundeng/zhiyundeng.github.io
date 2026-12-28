@@ -31,6 +31,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
     <link rel="shortcut icon" href="images/favicon/favicon.ico">
 
+    <link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/BarlowCondensed-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/BarlowCondensed-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
   </head>
 
@@ -90,40 +94,53 @@
         <article class="project" data-motion>
           <div class="project-demo">
             <a href="https://uavmapvqa.org/" aria-label="Open the UAV-MapVQA project page">
-              <video src="videos/uav-mapvqa-campus.mp4" poster="images/publications/thumbs/UAV-MapVQA_campus.webp" width="720" height="450" muted playsinline preload="none" aria-hidden="true"></video>
+              <video src="videos/uav-mapvqa-campus.mp4" poster="images/publications/thumbs/UAV-MapVQA_campus.webp" width="880" height="550" muted playsinline preload="none" aria-hidden="true"></video>
             </a>
             <div class="project-tabs" role="group" aria-label="Choose a flight area">
-                <button type="button" data-clip="videos/uav-mapvqa-campus.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_campus.webp" aria-pressed="true">UT Campus</button>
-                <button type="button" data-clip="videos/uav-mapvqa-downtown.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_downtown.webp" aria-pressed="false">Downtown</button>
-                <button type="button" data-clip="videos/uav-mapvqa-lake.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_lake.webp" aria-pressed="false">Lake Austin</button>
-                <button type="button" data-clip="videos/uav-mapvqa-west.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_west.webp" aria-pressed="false">West Austin</button>
+              <button type="button" data-clip="videos/uav-mapvqa-campus.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_campus.webp" aria-pressed="true">UT Campus</button>
+              <button type="button" data-clip="videos/uav-mapvqa-downtown.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_downtown.webp" aria-pressed="false">Downtown Austin</button>
+              <button type="button" data-clip="videos/uav-mapvqa-lake.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_lake.webp" aria-pressed="false">Lake Austin</button>
+              <button type="button" data-clip="videos/uav-mapvqa-west.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_west.webp" aria-pressed="false">West Austin</button>
             </div>
           </div>
           <div class="project-text">
-            <p class="highlight-venue">ICLR 2027</p>
-            <h3><a href="https://uavmapvqa.org/">UAV-MapVQA</a></h3>
-            <p>The first benchmark that asks foundation models to link what a drone sees to real-world entities in a vector map. It has 336K questions from flights in three countries. No zero-shot model passes 50% accuracy, while humans reach 94.8%.</p>
+            <h3><a href="https://uavmapvqa.org/">UAV-MapVQA</a> <span class="venue">ICLR 2027</span></h3>
+            <p class="claim">Foundation models still struggle to link what a drone sees to the right place on a map.</p>
+            <dl class="stats">
+              <div><dt>best zero-shot model</dt><dd>&le; 50%</dd></div>
+              <div><dt>humans</dt><dd>94.8%</dd></div>
+              <div><dt>questions</dt><dd>336K</dd></div>
+            </dl>
             <div class="pub-links">
-              <a href="https://uavmapvqa.org/">project page</a>
-              <a href="https://arxiv.org/pdf/2612.38404">paper</a>
+              <a href="https://uavmapvqa.org/">Project page</a>
+              <a href="https://arxiv.org/pdf/2612.38404">Paper</a>
             </div>
           </div>
         </article>
         <article class="project" data-motion>
           <div class="project-demo">
             <a href="https://airlock-wacv2026.github.io/" aria-label="Open the AirLock+ project page">
-              <video src="videos/airlock.mp4" poster="images/publications/thumbs/AirLock_flight.webp" width="800" height="450" muted playsinline preload="none" aria-hidden="true"></video>
+              <video src="videos/airlock-commercial.mp4" poster="images/publications/thumbs/AirLock_commercial.webp" width="880" height="496" muted playsinline preload="none" aria-hidden="true"></video>
             </a>
-            <p class="project-caption">Drone view, live map position and the car&rsquo;s own camera</p>
+            <div class="project-tabs" role="group" aria-label="Choose a flight">
+              <button type="button" data-clip="videos/airlock-commercial.mp4" data-poster="images/publications/thumbs/AirLock_commercial.webp" aria-pressed="true">Commercial</button>
+              <button type="button" data-clip="videos/airlock-highway.mp4" data-poster="images/publications/thumbs/AirLock_highway.webp" aria-pressed="false">Highway</button>
+              <button type="button" data-clip="videos/airlock-residential.mp4" data-poster="images/publications/thumbs/AirLock_residential.webp" aria-pressed="false">Residential</button>
+              <button type="button" data-clip="videos/airlock-parkland.mp4" data-poster="images/publications/thumbs/AirLock_parkland.webp" aria-pressed="false">Parkland</button>
+            </div>
           </div>
           <div class="project-text">
-            <p class="highlight-venue">WACV 2026</p>
-            <h3><a href="https://airlock-wacv2026.github.io/">AirLock+</a></h3>
-            <p>Matches live drone video to satellite maps to locate targets in world coordinates and overlay map-aligned graphics. It works in unseen environments without retraining, with a mean error of 20.23 m over 7.8 km of real flights.</p>
+            <h3><a href="https://airlock-wacv2026.github.io/">AirLock+</a> <span class="venue">WACV 2026</span></h3>
+            <p class="claim">Live drone video, matched to satellite maps, tells you where a target is in the world.</p>
+            <dl class="stats">
+              <div><dt>mean error</dt><dd>20.23 m</dd></div>
+              <div><dt>real flights</dt><dd>7.8 km</dd></div>
+              <div><dt>in unseen places</dt><dd>Zero-shot</dd></div>
+            </dl>
             <div class="pub-links">
-              <a href="https://airlock-wacv2026.github.io/">project page</a>
-              <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Deng_AirLock_Scaling_UAV-to-Satellite_Image_Registration_for_Target_Geolocalization_and_Geospatial_WACV_2026_paper.pdf">paper</a>
-              <a href="https://huggingface.co/datasets/zhiyundeng/AirLock-WACV2026">dataset</a>
+              <a href="https://airlock-wacv2026.github.io/">Project page</a>
+              <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Deng_AirLock_Scaling_UAV-to-Satellite_Image_Registration_for_Target_Geolocalization_and_Geospatial_WACV_2026_paper.pdf">Paper</a>
+              <a href="https://huggingface.co/datasets/zhiyundeng/AirLock-WACV2026">Dataset</a>
             </div>
           </div>
         </article>
