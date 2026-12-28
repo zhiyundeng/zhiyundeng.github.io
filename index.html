@@ -66,14 +66,11 @@
 
       <section class="prose">
         <p>My name is Zhiyun Deng, but my friends call me Jerry. I am a final-year Robotics PhD student in Mechanical Engineering at the <a href="https://robotics.utexas.edu/">University of Texas at Austin</a>, advised by <a href="https://www.ae.utexas.edu/people/faculty/faculty-directory/sentis">Luis Sentis</a> and affiliated with the <a href="https://sites.utexas.edu/hcrl/">Human Centered Robotics Laboratory</a>. During my PhD, I have been working as an Applied Research Scientist Intern at <a href="https://www.aivesystems.com/">AIVE AI Systems</a>, a venture-backed robotics startup, driving research and development in aerial robotic autonomy.</p>
-        <details class="more">
-          <summary>Previously</summary>
-          <p>I earned my Master's degree in Mechanical Engineering from Huazhong University of Science and Technology, where I worked with <a href="https://scholar.google.com/citations?user=FuSHsx4AAAAJ&amp;hl=en&amp;oi=ao">Weiming Shen</a>. I received my bachelor's degree in Automotive Engineering from Wuhan University of Technology, where I was a member of the <a href="https://www.facebook.com/p/WUT-FSAE-Racing-Team-100054407055002/">Formula Student Electric China (FSEC)</a> racing team.</p>
-        </details>
-        <details class="more">
-          <summary>In my free time</summary>
-          <p>I enjoy tennis, badminton, cycling, paddleboarding, and swimming. I also play guitar and was the lead guitarist in bands back in high school and college. I enjoy vintage video games such as Grand Theft Auto, Minecraft, and Command &amp; Conquer.</p>
-        </details>
+        <div class="fold" id="more-about">
+          <p>Previously, I earned my Master's degree in Mechanical Engineering from Huazhong University of Science and Technology, where I worked with <a href="https://scholar.google.com/citations?user=FuSHsx4AAAAJ&amp;hl=en&amp;oi=ao">Weiming Shen</a>. I received my bachelor's degree in Automotive Engineering from Wuhan University of Technology, where I was a member of the <a href="https://www.facebook.com/p/WUT-FSAE-Racing-Team-100054407055002/">Formula Student Electric China (FSEC)</a> racing team.</p>
+          <p>During my free time, I enjoy tennis, badminton, cycling, paddleboarding, and swimming. I also play guitar and was the lead guitarist in bands back in high school and college. I enjoy vintage video games such as Grand Theft Auto, Minecraft, and Command &amp; Conquer.</p>
+        </div>
+        <button type="button" class="fold-toggle" aria-controls="more-about" aria-expanded="true" hidden>Show less</button>
       </section>
 
       <section class="prose">
@@ -87,5 +84,38 @@
     <div style="display:none;">
       <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=300&t=tt&d=vsmwlh_uKwRelhFW7u7vJWK7KsqqNtsekXxwfkCchv8&co=8ed0ff&ct=ffffff&cmo=3acc3a&cmn=ff5353"></script>
     </div>
+    <script>
+      // Collapse the extra bio text; without JavaScript it simply stays visible.
+      (function () {
+        var fold = document.getElementById('more-about');
+        var button = document.querySelector('.fold-toggle');
+        function set(open) {
+          // Measure before changing the class, so opening animates too
+          fold.style.maxHeight = open ? fold.scrollHeight + 'px' : '';
+          fold.classList.toggle('is-collapsed', !open);
+          button.setAttribute('aria-expanded', open);
+          button.textContent = open ? 'Show less' : 'Read more';
+        }
+        button.hidden = false;
+        set(false);
+        button.addEventListener('click', function () {
+          var open = button.getAttribute('aria-expanded') !== 'true';
+          if (!open) {
+            // Restore a pixel height so the closing animation has a start point
+            fold.style.maxHeight = fold.scrollHeight + 'px';
+            fold.offsetHeight;
+          }
+          set(open);
+        });
+        // After opening, drop the fixed height so text can reflow on resize
+        fold.addEventListener('transitionend', function (e) {
+          if (e.target === fold && button.getAttribute('aria-expanded') === 'true') fold.style.maxHeight = 'none';
+        });
+        // Links inside the hidden part: open when reached by keyboard
+        fold.addEventListener('focusin', function () {
+          if (button.getAttribute('aria-expanded') !== 'true') set(true);
+        });
+      })();
+    </script>
   </body>
 </html>
