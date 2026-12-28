@@ -630,31 +630,97 @@ a:focus-visible {
   font-size: 16px;
 }
 
-/* Paper highlights on the home page */
-.highlights {
+/* Highlighted projects on the home page: demo on the left, text on the right */
+.project {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: center;
 }
 
-.highlight-card {
+.project + .project {
+  margin-top: 36px;
+}
+
+.project-demo > a {
   display: block;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.project-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.project-tabs button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: 400 13.5px/1.6 'Lato', Verdana, Helvetica, sans-serif;
+  color: #555;
+  cursor: pointer;
+}
+
+.project-tabs button:hover {
+  background-color: #eceff3;
+}
+
+.project-tabs button[aria-pressed="true"] {
+  background-color: #e8eef7;
+  font-weight: 700;
+  color: #1772d0;
+}
+
+.project-tabs button:focus-visible {
+  outline: 2px solid #1772d0;
+  outline-offset: 1px;
+}
+
+.page .project-caption {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: #666;
+}
+
+.page .highlight-venue {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1772d0;
+}
+
+.project h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.project h3 a {
+  font-size: inherit;
   color: #1a1a1a;
 }
 
-.highlight-card:hover {
-  color: #1a1a1a;
+.project h3 a:hover {
+  color: #1772d0;
 }
 
-.highlight-card > span {
-  display: block;
+.project-text p {
+  font-size: 15.5px;
+  line-height: 1.6;
 }
 
-.highlight-card .pub-thumb {
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.highlight-card .pub-motion {
+/* Publication figure that is a clip instead of an image */
+.pub-thumb.pub-motion {
   padding: 0;
   overflow: hidden;
 }
@@ -664,31 +730,6 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.highlight-card:hover .pub-thumb {
-  border-color: #1772d0;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-}
-
-.highlight-venue {
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #1772d0;
-}
-
-.highlight-title {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.highlight-text {
-  margin-top: 2px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #444;
 }
 
 .page .all-pubs {
@@ -802,11 +843,8 @@ a:focus-visible {
     scroll-margin-top: 104px;
   }
   .pub-featured,
-  .highlights {
+  .project {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-  .highlights {
-    gap: 28px;
   }
 }

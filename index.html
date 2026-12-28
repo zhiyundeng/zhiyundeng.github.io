@@ -85,32 +85,48 @@
 
       <section class="prose">
         <h2>Highlights</h2>
-        <!-- To add a paper: copy one <a class="highlight-card">...</a> block to the top,
-             then change its link, image, venue, title and one-line summary.
-             Keep three cards so the row stays full. -->
-        <div class="highlights">
-          <a class="highlight-card" href="https://uavmapvqa.org/">
-            <span class="pub-thumb pub-motion">
-              <!-- Still by default: plays once when first seen, then only on hover or focus -->
-              <video src="videos/uav-mapvqa.mp4" poster="images/publications/thumbs/UAV-MapVQA_flight.webp" width="720" height="450" muted playsinline preload="none" aria-hidden="true"></video>
-            </span>
-            <span class="highlight-venue">ICLR 2027</span>
-            <span class="highlight-title">UAV-MapVQA</span>
-            <span class="highlight-text">The first benchmark for grounding objects in UAV images to real-world entities in vector maps, with 336K questions across three countries.</span>
-          </a>
-          <a class="highlight-card" href="https://arxiv.org/abs/2607.14009">
-            <span class="pub-thumb"><img src="images/publications/thumbs/AeroMap3D2026.webp" width="640" height="583" loading="lazy" alt=""></span>
-            <span class="highlight-venue">arXiv 2026</span>
-            <span class="highlight-title">AeroMap3D</span>
-            <span class="highlight-text">Monocular 6-DoF UAV localization without GNSS, with 5.88 m mean 3D error over 55 km of flight.</span>
-          </a>
-          <a class="highlight-card" href="https://airlock-wacv2026.github.io/">
-            <span class="pub-thumb"><img src="images/publications/thumbs/WACV2026.webp" width="640" height="481" loading="lazy" alt=""></span>
-            <span class="highlight-venue">WACV 2026</span>
-            <span class="highlight-title">AirLock+</span>
-            <span class="highlight-text">Locates targets seen by a UAV in world coordinates and overlays map-aligned graphics on live drone video.</span>
-          </a>
-        </div>
+        <!-- To add a project: copy one <article class="project">...</article> block,
+             then change its link, video (or use an <img>), venue, title and text. -->
+        <article class="project" data-motion>
+          <div class="project-demo">
+            <a href="https://uavmapvqa.org/" aria-label="Open the UAV-MapVQA project page">
+              <video src="videos/uav-mapvqa-campus.mp4" poster="images/publications/thumbs/UAV-MapVQA_campus.webp" width="720" height="450" muted playsinline preload="none" aria-hidden="true"></video>
+            </a>
+            <div class="project-tabs" role="group" aria-label="Choose a flight area">
+                <button type="button" data-clip="videos/uav-mapvqa-campus.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_campus.webp" aria-pressed="true">UT Campus</button>
+                <button type="button" data-clip="videos/uav-mapvqa-downtown.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_downtown.webp" aria-pressed="false">Downtown</button>
+                <button type="button" data-clip="videos/uav-mapvqa-lake.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_lake.webp" aria-pressed="false">Lake Austin</button>
+                <button type="button" data-clip="videos/uav-mapvqa-west.mp4" data-poster="images/publications/thumbs/UAV-MapVQA_west.webp" aria-pressed="false">West Austin</button>
+            </div>
+          </div>
+          <div class="project-text">
+            <p class="highlight-venue">ICLR 2027</p>
+            <h3><a href="https://uavmapvqa.org/">UAV-MapVQA</a></h3>
+            <p>The first benchmark that asks foundation models to link what a drone sees to real-world entities in a vector map. It has 336K questions from flights in three countries. No zero-shot model passes 50% accuracy, while humans reach 94.8%.</p>
+            <div class="pub-links">
+              <a href="https://uavmapvqa.org/">project page</a>
+              <a href="https://arxiv.org/pdf/2612.38404">paper</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-motion>
+          <div class="project-demo">
+            <a href="https://airlock-wacv2026.github.io/" aria-label="Open the AirLock+ project page">
+              <video src="videos/airlock.mp4" poster="images/publications/thumbs/AirLock_flight.webp" width="800" height="450" muted playsinline preload="none" aria-hidden="true"></video>
+            </a>
+            <p class="project-caption">Drone view, live map position and the car&rsquo;s own camera</p>
+          </div>
+          <div class="project-text">
+            <p class="highlight-venue">WACV 2026</p>
+            <h3><a href="https://airlock-wacv2026.github.io/">AirLock+</a></h3>
+            <p>Matches live drone video to satellite maps to locate targets in world coordinates and overlay map-aligned graphics. It works in unseen environments without retraining, with a mean error of 20.23 m over 7.8 km of real flights.</p>
+            <div class="pub-links">
+              <a href="https://airlock-wacv2026.github.io/">project page</a>
+              <a href="https://openaccess.thecvf.com/content/WACV2026/papers/Deng_AirLock_Scaling_UAV-to-Satellite_Image_Registration_for_Target_Geolocalization_and_Geospatial_WACV_2026_paper.pdf">paper</a>
+              <a href="https://huggingface.co/datasets/zhiyundeng/AirLock-WACV2026">dataset</a>
+            </div>
+          </div>
+        </article>
         <p class="all-pubs"><a href="publications.html">All publications &rarr;</a></p>
       </section>
 
@@ -254,33 +270,6 @@
         });
       })();
     </script>
-    <script>
-      (function () {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-        document.querySelectorAll('.highlight-card video').forEach(function (video) {
-          var card = video.closest('.highlight-card');
-          function play(loop) {
-            video.loop = loop;
-            var p = video.play();
-            if (p) p.catch(function () {}); // autoplay blocked: the still image stays
-          }
-          // Finish the current pass instead of freezing halfway
-          function rest() { video.loop = false; }
-
-          var seen = new IntersectionObserver(function (entries) {
-            var e = entries[entries.length - 1];
-            if (!e.isIntersecting) return;
-            seen.disconnect();
-            play(false);
-          }, { threshold: 0.8 });
-          seen.observe(video);
-
-          card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') play(true); });
-          card.addEventListener('pointerleave', rest);
-          card.addEventListener('focus', function () { if (card.matches(':focus-visible')) play(true); });
-          card.addEventListener('blur', rest);
-        });
-      })();
-    </script>
+    <script src="motion.js"></script>
   </body>
 </html>
