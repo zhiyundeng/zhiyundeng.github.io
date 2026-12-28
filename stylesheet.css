@@ -449,6 +449,69 @@ a:focus-visible {
   font-size: 14px;
 }
 
+.hero-links a.cta {
+  background-color: #1772d0;
+  color: #fff;
+  font-weight: 700;
+}
+
+.hero-links a.cta:hover {
+  background-color: #105aa6;
+}
+
+/* Paper highlights on the home page */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.highlight-card {
+  display: block;
+  color: #1a1a1a;
+}
+
+.highlight-card:hover {
+  color: #1a1a1a;
+}
+
+.highlight-card > span {
+  display: block;
+}
+
+.highlight-card .pub-thumb {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.highlight-card:hover .pub-thumb {
+  border-color: #1772d0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.highlight-venue {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1772d0;
+}
+
+.highlight-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.highlight-text {
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #444;
+}
+
+.page .all-pubs {
+  margin-top: 18px;
+}
+
 /* Publications grouped by topic */
 .topic-nav {
   display: flex;
@@ -555,8 +618,12 @@ a:focus-visible {
   .topic {
     scroll-margin-top: 104px;
   }
-  .pub-featured {
+  .pub-featured,
+  .highlights {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+  .highlights {
+    gap: 28px;
   }
 }
