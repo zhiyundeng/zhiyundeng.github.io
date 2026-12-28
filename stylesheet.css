@@ -654,6 +654,18 @@ a:focus-visible {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.highlight-card .pub-motion {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pub-motion video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .highlight-card:hover .pub-thumb {
   border-color: #1772d0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);

@@ -90,7 +90,10 @@
              Keep three cards so the row stays full. -->
         <div class="highlights">
           <a class="highlight-card" href="https://uavmapvqa.org/">
-            <span class="pub-thumb"><img src="images/publications/thumbs/UAV-MapVQA_grounding.webp" width="800" height="615" loading="lazy" alt=""></span>
+            <span class="pub-thumb pub-motion">
+              <!-- Still by default: plays once when first seen, then only on hover or focus -->
+              <video src="videos/uav-mapvqa.mp4" poster="images/publications/thumbs/UAV-MapVQA_flight.webp" width="720" height="450" muted playsinline preload="none" aria-hidden="true"></video>
+            </span>
             <span class="highlight-venue">ICLR 2027</span>
             <span class="highlight-title">UAV-MapVQA</span>
             <span class="highlight-text">The first benchmark for grounding objects in UAV images to real-world entities in vector maps, with 336K questions across three countries.</span>
@@ -248,6 +251,34 @@
               status.textContent = 'Copied. Paste it into an email to ' + EMAIL + '.';
             }, fail);
           }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        document.querySelectorAll('.highlight-card video').forEach(function (video) {
+          var card = video.closest('.highlight-card');
+          function play(loop) {
+            video.loop = loop;
+            var p = video.play();
+            if (p) p.catch(function () {}); // autoplay blocked: the still image stays
+          }
+          // Finish the current pass instead of freezing halfway
+          function rest() { video.loop = false; }
+
+          var seen = new IntersectionObserver(function (entries) {
+            var e = entries[entries.length - 1];
+            if (!e.isIntersecting) return;
+            seen.disconnect();
+            play(false);
+          }, { threshold: 0.8 });
+          seen.observe(video);
+
+          card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') play(true); });
+          card.addEventListener('pointerleave', rest);
+          card.addEventListener('focus', function () { if (card.matches(':focus-visible')) play(true); });
+          card.addEventListener('blur', rest);
         });
       })();
     </script>
