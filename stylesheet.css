@@ -610,29 +610,24 @@ a:focus-visible {
   margin: 0;
 }
 
-/* Academic service */
+/* Academic service: one line per role, aligned with the news dates */
 .service {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 4px 16px;
+  align-items: baseline;
   margin: 0;
+  line-height: 1.6;
 }
 
 .service dt {
-  margin: 14px 0 6px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.service dt:first-child {
-  margin-top: 0;
+  font-size: 14.5px;
+  color: #666;
 }
 
 .service dd {
-  display: inline-block;
-  margin: 0 6px 6px 0;
-  padding: 4px 12px;
-  border: 1px solid #d5dbe3;
-  border-radius: 8px;
-  background-color: #fff;
-  font-size: 14.5px;
+  margin: 0;
+  font-size: 16px;
 }
 
 /* Paper highlights on the home page */
