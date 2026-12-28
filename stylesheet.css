@@ -2,7 +2,6 @@
 @font-face { font-family: Lato; font-weight: 400; font-display: swap; src: url(fonts/Lato-400.woff2) format('woff2'); }
 @font-face { font-family: Lato; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/Lato-400i.woff2) format('woff2'); }
 @font-face { font-family: Lato; font-weight: 700; font-display: swap; src: url(fonts/Lato-700.woff2) format('woff2'); }
-@font-face { font-family: Lato; font-weight: 900; font-display: swap; src: url(fonts/Lato-900.woff2) format('woff2'); }
 
 /* Black, greys and one blue. The blue is for links only.
    Every page hangs on one vertical axis: a narrow rail on the left holds the
@@ -12,7 +11,7 @@
   --text: #3b424a;      /* body text */
   --muted: #69717b;     /* dates, captions */
   --line: #e3e6e9;
-  --wash: #f3f5f6;      /* highlights band; same grey as the sky in the map clips */
+  --wash: #f3f5f6;      /* behind media while it loads */
   --link: #1a5fb4;
   --rail: 176px;
   --gap: 48px;
@@ -28,7 +27,7 @@ body {
   margin: 0;
   background-color: #fff;
   color: var(--text);
-  font: 400 17px/1.65 var(--font);
+  font: 400 16px/1.65 var(--font);
   overflow-x: clip;
 }
 
@@ -61,7 +60,7 @@ h3 {
 
 h2 {
   margin: 0;
-  font: 900 19px/1.35 var(--font);
+  font: 700 18px/1.4 var(--font);
 }
 
 button {
@@ -158,10 +157,6 @@ button {
 /* Highlights leave the axis and take the full width */
 .prose.wide {
   display: block;
-  padding: 56px 0 60px;
-  background-color: var(--wash);
-  box-shadow: 0 0 0 100vmax var(--wash);
-  clip-path: inset(0 -100vmax);
 }
 
 .prose.wide > h2 {
@@ -198,9 +193,9 @@ button {
 }
 
 .name {
-  margin: 0 0 14px -2px;
-  font: 900 56px/1.05 var(--font);
-  letter-spacing: -0.025em;
+  margin: 0 0 8px -1px;
+  font: 700 38px/1.15 var(--font);
+  letter-spacing: -0.015em;
 }
 
 .hero p {
@@ -208,7 +203,7 @@ button {
 }
 
 .hero .hero-role {
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -336,8 +331,8 @@ button {
   align-items: baseline;
   gap: 0 12px;
   margin: 0 0 8px;
-  font: 900 30px/1.15 var(--font);
-  letter-spacing: -0.02em;
+  font: 700 22px/1.25 var(--font);
+  letter-spacing: -0.01em;
 }
 
 .project h3 a {
@@ -352,7 +347,7 @@ button {
 
 .page .claim {
   margin: 0 0 18px;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -378,8 +373,7 @@ button {
 
 .stats dd {
   margin: 0 0 3px;
-  font: 900 23px/1.2 var(--font);
-  letter-spacing: -0.015em;
+  font: 700 18px/1.3 var(--font);
   white-space: nowrap;
   color: var(--ink);
 }
@@ -422,10 +416,10 @@ button {
 
 /* Publications grouped by topic */
 .page-title {
-  margin: 0 0 24px -2px;
+  margin: 0 0 16px -1px;
   grid-column: 1 / -1;
-  font: 900 56px/1.05 var(--font);
-  letter-spacing: -0.025em;
+  font: 700 38px/1.15 var(--font);
+  letter-spacing: -0.015em;
 }
 
 .topic-nav {
@@ -665,7 +659,7 @@ button {
 
   .name,
   .page-title {
-    font-size: 46px;
+    font-size: 34px;
   }
 
   .pub-featured {
@@ -710,11 +704,7 @@ button {
 
   .name,
   .page-title {
-    font-size: 40px;
-  }
-
-  .prose.wide {
-    padding: 40px 0 44px;
+    font-size: 32px;
   }
 
   .project {
